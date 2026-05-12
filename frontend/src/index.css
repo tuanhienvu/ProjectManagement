@@ -1,0 +1,487 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Core palette - 4 màu chính: Xanh dương, Xanh lá, Vàng cam, Xám */
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Màu chính: Xanh dương */
+    --primary: 217 91% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 40% 96%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 217 91% 50%;
+
+    --radius: 0.5rem;
+
+    /* Sidebar - Dark professional */
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 47% 18%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 47% 20%;
+    --sidebar-ring: 217 91% 60%;
+    --sidebar-muted: 215 16% 60%;
+
+    /* Progress bar - Xanh lá làm chính */
+    --progress-low: 38 92% 50%;        /* Vàng cam cho dưới 30% */
+    --progress-medium: 142 60% 55%;    /* Xanh lá nhạt cho 30-70% */
+    --progress-high: 142 71% 40%;      /* Xanh lá đậm cho trên 70% */
+
+    /* Status colors - Đơn giản hóa */
+    --status-pending: 38 92% 50%;
+    --status-pending-bg: 38 92% 94%;
+    --status-in-progress: 217 91% 50%;
+    --status-in-progress-bg: 217 91% 95%;
+    --status-completed: 142 71% 45%;
+    --status-completed-bg: 142 71% 94%;
+    --status-overdue: 0 84% 60%;
+    --status-overdue-bg: 0 84% 95%;
+    --status-waiting: 262 83% 58%;
+    --status-waiting-bg: 262 83% 95%;
+    --status-returned: 25 95% 53%;
+    --status-returned-bg: 25 95% 94%;
+
+    /* Priority colors - 3 màu rõ ràng */
+    --priority-high: 0 84% 60%;
+    --priority-medium: 38 92% 50%;
+    --priority-low: 142 71% 45%;
+
+    /* Action icons */
+    --action-view: 142 71% 45%;        /* Xanh lá */
+    --action-edit: 38 92% 50%;         /* Vàng */
+    --action-delete: 0 84% 60%;        /* Đỏ */
+
+    /* Charts - Biểu đồ */
+    --chart-1: 217 91% 50%;
+    --chart-2: 142 71% 45%;
+    --chart-3: 38 92% 50%;
+    --chart-4: 262 83% 58%;
+    --chart-5: 0 84% 60%;
+  }
+
+  .dark {
+    /* Chế độ Tối - Dark Mode */
+    --background: 222 47% 7%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 11%;
+
+    --secondary: 222 47% 18%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 47% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 222 47% 18%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 47% 20%;
+    --input: 222 47% 20%;
+    --ring: 217 91% 60%;
+
+    --sidebar-background: 222 47% 5%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 217 91% 60%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 47% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 47% 15%;
+    --sidebar-ring: 217 91% 60%;
+
+    /* Progress bar - Dark mode */
+    --progress-low: 38 92% 55%;
+    --progress-medium: 142 60% 50%;
+    --progress-high: 142 71% 45%;
+
+    /* Status colors - Dark mode */
+    --status-pending: 38 92% 55%;
+    --status-pending-bg: 38 30% 15%;
+    --status-in-progress: 217 91% 65%;
+    --status-in-progress-bg: 217 40% 15%;
+    --status-completed: 142 71% 50%;
+    --status-completed-bg: 142 30% 15%;
+    --status-overdue: 0 84% 60%;
+    --status-overdue-bg: 0 40% 15%;
+    --status-waiting: 262 83% 65%;
+    --status-waiting-bg: 262 40% 15%;
+    --status-returned: 25 95% 60%;
+    --status-returned-bg: 25 40% 15%;
+
+    /* Priority colors - Dark mode */
+    --priority-high: 0 84% 65%;
+    --priority-medium: 38 92% 55%;
+    --priority-low: 142 71% 55%;
+
+    /* Action icons - Dark mode */
+    --action-view: 142 71% 55%;
+    --action-edit: 38 92% 55%;
+    --action-delete: 0 84% 65%;
+  }
+
+  /* Theme transition - Chuyển đổi mượt mà */
+  .theme-transition,
+  .theme-transition *,
+  .theme-transition *::before,
+  .theme-transition *::after {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease !important;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased transition-colors duration-300;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  /* Status badges - Nhãn trạng thái */
+  .badge-pending {
+    @apply bg-[hsl(var(--status-pending-bg))] text-[hsl(var(--status-pending))] border border-[hsl(var(--status-pending)/0.3)] transition-colors duration-200;
+  }
+  
+  .badge-in-progress {
+    @apply bg-[hsl(var(--status-in-progress-bg))] text-[hsl(var(--status-in-progress))] border border-[hsl(var(--status-in-progress)/0.3)] transition-colors duration-200;
+  }
+  
+  .badge-completed {
+    @apply bg-[hsl(var(--status-completed-bg))] text-[hsl(var(--status-completed))] border border-[hsl(var(--status-completed)/0.3)] transition-colors duration-200;
+  }
+  
+  .badge-overdue {
+    @apply bg-[hsl(var(--status-overdue-bg))] text-[hsl(var(--status-overdue))] border border-[hsl(var(--status-overdue)/0.3)] transition-colors duration-200;
+  }
+  
+  .badge-waiting {
+    @apply bg-[hsl(var(--status-waiting-bg))] text-[hsl(var(--status-waiting))] border border-[hsl(var(--status-waiting)/0.3)] transition-colors duration-200;
+  }
+
+  .badge-returned {
+    @apply bg-[hsl(var(--status-returned-bg))] text-[hsl(var(--status-returned))] border border-[hsl(var(--status-returned)/0.3)] transition-colors duration-200;
+  }
+
+  /* Priority badges - Nhãn độ ưu tiên */
+  .priority-high {
+    @apply bg-[hsl(var(--priority-high)/0.1)] text-[hsl(var(--priority-high))] border border-[hsl(var(--priority-high)/0.3)] transition-colors duration-200;
+  }
+  
+  .priority-medium {
+    @apply bg-[hsl(var(--priority-medium)/0.1)] text-[hsl(var(--priority-medium))] border border-[hsl(var(--priority-medium)/0.3)] transition-colors duration-200;
+  }
+  
+  .priority-low {
+    @apply bg-[hsl(var(--priority-low)/0.1)] text-[hsl(var(--priority-low))] border border-[hsl(var(--priority-low)/0.3)] transition-colors duration-200;
+  }
+
+  /* Action icons - Icon hành động */
+  .action-view {
+    @apply text-[hsl(var(--action-view))] hover:bg-[hsl(var(--action-view)/0.1)] transition-colors duration-200;
+  }
+
+  .action-edit {
+    @apply text-[hsl(var(--action-edit))] hover:bg-[hsl(var(--action-edit)/0.1)] transition-colors duration-200;
+  }
+
+  .action-delete {
+    @apply text-[hsl(var(--action-delete))] hover:bg-[hsl(var(--action-delete)/0.1)] transition-colors duration-200;
+  }
+
+  /* Card hover effect - Hiệu ứng hover */
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-lg hover:border-primary/20 hover:scale-[1.01];
+  }
+
+  /* Sidebar styles */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-all duration-200 cursor-pointer;
+  }
+  
+  .sidebar-item-active {
+    @apply bg-sidebar-accent text-sidebar-primary font-medium;
+  }
+
+  /* Table styles - Bảng dữ liệu */
+  .table-header-fixed {
+    @apply sticky top-0 z-10 transition-colors duration-200;
+  }
+
+  /* Timeline - Dòng thời gian */
+  .timeline-item {
+    @apply relative pl-6 pb-4 border-l-2 border-border last:border-transparent transition-colors duration-200;
+  }
+  
+  .timeline-dot {
+    @apply absolute left-0 top-0 w-3 h-3 rounded-full bg-primary -translate-x-[7px] transition-colors duration-200;
+  }
+
+  /* Button hover effects - Hiệu ứng nút bấm */
+  .btn-hover {
+    @apply transition-all duration-200 hover:scale-105 active:scale-95;
+  }
+
+  /* Icon hover effect */
+  .icon-hover {
+    @apply transition-transform duration-200 hover:scale-110;
+  }
+
+  /* Fade in animation */
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Skeleton loading */
+  .skeleton {
+    @apply bg-muted animate-pulse rounded;
+  }
+
+  /* Title styles - Tiêu đề */
+  .title-bold-center {
+    @apply font-bold text-center uppercase tracking-wide;
+  }
+}
+
+@layer utilities {
+  /* Custom scrollbar - Thanh cuộn tùy chỉnh */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full transition-colors duration-200;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/30;
+  }
+
+  /* Focus ring - Vòng focus cho accessibility */
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  /* Responsive utilities for mobile */
+  .mobile-full-width {
+    @apply w-full sm:w-auto;
+  }
+
+  .mobile-stack {
+    @apply flex flex-col sm:flex-row;
+  }
+
+  .mobile-center {
+    @apply text-center sm:text-left;
+  }
+
+  /* Hide on mobile, show on larger screens */
+  .hide-mobile {
+    @apply hidden sm:block;
+  }
+
+  /* Show on mobile only */
+  .show-mobile {
+    @apply block sm:hidden;
+  }
+
+  /* Touch-friendly targets for mobile */
+  .touch-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  /* Safe area for mobile devices with notch */
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+
+  /* ========================================
+   * SEO & UX 2026 - Visual Hierarchy Utilities
+   * ======================================== */
+
+  /* Whitespace utilities - Khoảng trắng hợp lý */
+  .content-spacing {
+    @apply space-y-4 md:space-y-6;
+  }
+
+  .section-spacing {
+    @apply my-6 md:my-8 lg:my-10;
+  }
+
+  .relaxed-spacing {
+    @apply py-6 md:py-8 lg:py-12;
+  }
+
+  /* Readability utilities - Tính dễ đọc */
+  .prose-content {
+    @apply text-base leading-relaxed text-foreground;
+  }
+
+  .prose-content p {
+    @apply mb-4;
+  }
+
+  .prose-content h2 {
+    @apply text-xl font-semibold mt-6 mb-3;
+  }
+
+  .prose-content h3 {
+    @apply text-lg font-medium mt-4 mb-2;
+  }
+
+  .prose-content ul, .prose-content ol {
+    @apply ml-5 mb-4 space-y-1;
+  }
+
+  .prose-content li {
+    @apply list-disc;
+  }
+
+  /* High contrast text for accessibility */
+  .high-contrast {
+    @apply text-foreground font-medium;
+  }
+
+  /* CTA visibility */
+  .cta-prominent {
+    @apply shadow-md hover:shadow-lg transform hover:scale-[1.02] transition-all duration-200;
+  }
+
+  /* Above the fold priority content */
+  .above-fold {
+    @apply min-h-[50vh] flex flex-col justify-center;
+  }
+
+  /* Content max width for readability */
+  .readable-width {
+    @apply max-w-prose;
+  }
+
+  .readable-wide {
+    @apply max-w-3xl;
+  }
+
+  /* Reduced motion for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-fade-in,
+    .card-hover,
+    .btn-hover,
+    .icon-hover {
+      animation: none !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+/* Responsive breakpoint utilities */
+@media (max-width: 640px) {
+  /* Mobile-specific overrides */
+  .card {
+    @apply rounded-lg;
+  }
+
+  /* Smaller buttons on mobile */
+  button, .btn {
+    @apply text-sm;
+  }
+
+  /* Table responsive scroll */
+  table {
+    @apply block overflow-x-auto whitespace-nowrap;
+  }
+
+  /* Modal full screen on mobile */
+  [role="dialog"] > div {
+    @apply mx-2 max-h-[90vh] overflow-y-auto;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 640px) and (max-width: 1024px) {
+  .container {
+    @apply px-4;
+  }
+}
+
+/* Print styles for PDF export */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  
+  body {
+    @apply text-black bg-white;
+  }
+  
+  .sidebar, header, footer {
+    display: none !important;
+  }
+  
+  main {
+    margin: 0 !important;
+    padding: 1rem !important;
+  }
+}
